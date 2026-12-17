@@ -1,6 +1,6 @@
-# Lexora — English Dictionary App
+# Lexora - English Dictionary App
 
-**A fully offline English dictionary app built with Flutter & GetX — fast search, meanings, examples, text-to-speech pronunciation, and translation.**
+**An offline English dictionary app built with Flutter and GetX. It has fast search, meanings, examples, text-to-speech pronunciation, and translation.**
 
 <p>
   <img src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter" />
@@ -12,16 +12,16 @@
 
 ## Overview
 
-Lexora is an English dictionary app implementing the "Annotated Paper" design spec in Flutter + GetX. It is fully offline — no auth, no backend — powered by a local JSON dataset and SharedPreferences, so word lookup works anywhere without a connection.
+Lexora is an English dictionary app. I built it with Flutter and GetX, following the "Annotated Paper" design. The app works fully offline. There's no login and no backend. Words come from a local JSON file, and settings save with SharedPreferences, so you can look up words anywhere.
 
 ## Key Features
 
-- **Instant offline search** — word lookup against a local dataset, no network required
-- **Rich word entries** — meanings, examples, and structured definitions
-- **Pronunciation** — text-to-speech playback plus audio support for spoken examples
-- **Translation** — built-in word translation for quick understanding
-- **Share words** — share entries with other apps
-- **Polished design system** — reactive light/dark themes, typography and spacing tokens, and a single global app bar that raises on scroll
+- **Fast offline search** - word lookup from a local dataset, no network needed
+- **Word entries** - meanings, examples, and structured definitions
+- **Pronunciation** - text-to-speech playback, plus audio for spoken examples
+- **Translation** - built-in word translation for quick understanding
+- **Share words** - share entries with other apps
+- **Design** - light and dark themes that update live, shared text and spacing styles, and one app bar that lifts as you scroll
 
 ## Tech Stack
 
@@ -30,7 +30,7 @@ Lexora is an English dictionary app implementing the "Annotated Paper" design sp
 | Framework | Flutter (Dart) |
 | State management | GetX (controllers + bindings) |
 | Data | Local JSON dataset, SharedPreferences |
-| Speech & audio | flutter_tts, audioplayers |
+| Speech and audio | flutter_tts, audioplayers |
 | Translation | translator |
 | UI | Google Fonts, ScreenUtil, cached network images, custom design tokens |
 
@@ -41,19 +41,19 @@ lib/
   constant/        Static design tokens (colors, strings)
   core/theme/      AppColors (reactive light/dark), typography, spacing/radius/motion
                    tokens, ThemeController, TextScaleController
-  core/bindings/   InitialBinding — repositories + app-wide controllers
+  core/bindings/   InitialBinding - repositories + app-wide controllers
   data/            Models, local JSON datasource, repositories
                    (a clean seam for swapping in a real API later)
   routes/          AppRoutes + GetPage route table
   widget/          Shared design-system widgets
   modules/         One folder per screen: controllers/ (GetX) + views/, bindings/
 assets/
-  data/            dictionary_seed.json — curated word entries
+  data/            dictionary_seed.json - curated word entries
 ```
 
 ## Getting Started
 
-This repository is a `lib/` + `assets/` source tree — platform folders are generated locally:
+This repo has the `lib/` and `assets/` folders. You generate the platform folders on your machine:
 
 ```bash
 git clone https://github.com/erfanworks/lexora-dictionary-app.git
@@ -63,19 +63,19 @@ flutter pub get
 flutter run
 ```
 
-`flutter create .` scaffolds `android/`, `ios/`, etc. around the existing `lib/`, `pubspec.yaml`, and `assets/` without touching them.
+`flutter create .` adds `android/`, `ios/`, etc. around the existing `lib/`, `pubspec.yaml`, and `assets/` without touching them.
 
 ## Design Notes
 
 - Dictionary data lives in `assets/data/dictionary_seed.json` and matches `WordEntry.fromJson` exactly, so swapping in a real API later only touches `LocalDictionaryRepository`.
-- Dynamic light/dark colors come from `AppColors`; compile-time `const` tokens are kept where const constructors require them.
-- `withAlpha()` is used throughout instead of the deprecated `withOpacity()`.
+- Light and dark colors come from `AppColors` at runtime. Compile-time `const` tokens stay where const constructors need them.
+- I used `withAlpha()` instead of the deprecated `withOpacity()`.
 
 ## License
 
-This project is licensed under the MIT License — see [LICENSE](LICENSE) for details.
+This project is licensed under the MIT License - see [LICENSE](LICENSE) for details.
 
 ## Developer
 
-Built by [Md. Erfan Hasnat](https://github.com/erfanworks) — Flutter Developer | iOS & Android Apps | Full-Cycle Product Dev.
+I built this app. I'm [Md. Erfan Hasnat](https://github.com/erfanworks), a Flutter developer for iOS and Android apps.
 Portfolio: https://shawon-flutter.vercel.app
